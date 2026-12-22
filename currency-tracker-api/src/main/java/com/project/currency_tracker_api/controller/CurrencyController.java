@@ -1,6 +1,7 @@
 package com.project.currency_tracker_api.controller;
 
 import com.project.currency_tracker_api.dto.ConversionResponse;
+import com.project.currency_tracker_api.entity.ConversionHistory;
 import com.project.currency_tracker_api.service.CurrencyService;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Pattern;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/rates")
@@ -30,5 +32,10 @@ public class CurrencyController {
             @RequestParam @DecimalMin(value = "0.01", message = "Amount must be greater than 0") BigDecimal amount
     ) {
         return currencyService.convert(from, to, amount);
+    }
+
+    @GetMapping("/history")
+    public List<ConversionHistory> getHistory() {
+        return currencyService.getHistory();
     }
 }
